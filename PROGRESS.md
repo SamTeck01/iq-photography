@@ -23,13 +23,13 @@
 - [x] T3.1 SEO: title, description, Open Graph image, LocalBusiness schema (address, hours, phone)
 - [x] T3.2 Google Map embed in footer/contact
 - [x] T3.3 Lighthouse 90+ mobile, alt text, focus states
-- [ ] T3.4 Deploy to Vercel
+- [x] T3.4 Deploy to Vercel
 
 ## Waiting on client
 - Prices per session · 2–3 Google reviews to show · logo file · domain
 
 ## Notes
 - Lighthouse (mobile, local prod build): Performance 92 · Accessibility 100 · Best Practices 100 · SEO 100.
-- `site.url` in `lib/site.ts` is a placeholder (`iqphotographyoyo.vercel.app`) — update once the domain/Vercel URL is known (used for canonical, OG, schema).
+- `site.url` in `lib/site.ts` is a `iqoyo.vercel.app` — update once the domain/Vercel URL is known (used for canonical, OG, schema).
 - Facebook link is a search URL until the exact page URL is confirmed.
-- T3.4: connect this repo in Vercel (framework preset: Next.js, no env vars needed).
+- Deployed: Vercel project `iqoyo`, auto-deploys on push to main.

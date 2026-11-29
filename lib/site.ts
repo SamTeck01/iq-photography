@@ -1,6 +1,6 @@
 export const site = {
   name: "IQ Photography Oyo",
-  url: "https://iqphotographyoyo.vercel.app",
+  url: "https://iqoyo.vercel.app",
   address: {
     street: "3rd Floor, Kamil Building",
     area: "Tengba",
