@@ -5,7 +5,12 @@ export function Studio() {
   return (
     <section id="about" className="scroll-mt-4 bg-soft">
       <div className="mx-auto max-w-container px-5 py-14 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1fr)] md:items-start md:gap-10 md:px-10 md:pb-24 md:pt-[72px]">
-        <h2 className="mb-5 font-serif text-[34px] md:mb-0">The Studio</h2>
+        <div className="mb-5 md:mb-0">
+          <h2 className="font-serif text-[34px]">The Studio</h2>
+          <p className="mt-4 hidden max-w-[260px] text-sm font-medium leading-[1.55] text-muted md:block">
+            3rd Floor, Kamil Building, Tengba, Oyo. Open 8am – 6pm Daily.
+          </p>
+        </div>
         <Develop className="h-[380px] rounded-photo md:h-[460px]">
           <Image src="/photos/white-arch-gown.jpg" alt="Woman in white gown under the studio arch" fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover" />
         </Develop>

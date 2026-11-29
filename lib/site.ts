@@ -33,7 +33,17 @@ export function waLink(message: string = DEFAULT_MESSAGE): string {
 export const sessionMessage = (session: string) =>
   `Hello IQ Photography Oyo, I'd like to reserve a ${session} session. What dates are available?`;
 
-export const mapsQuery = encodeURIComponent(`IQ Photography, Kamil Building, Tengba, Oyo, Nigeria`);
+export const plusCode = "RWQP+4FH Oyo, Nigeria";
+export const mapsQuery = encodeURIComponent(plusCode);
+export const mapEmbedSrc = `https://maps.google.com/maps?q=${mapsQuery}&z=16&t=m&output=embed`;
+
+// Real Google reviews (supplied in the design canvas)
+export const reviews = [
+  { q: "The best photo studio you could find in Oyo town!", n: "Waliyat K." },
+  { q: "They take the best pictures in Oyo town.", n: "Eff K." },
+  { q: "A very cool and professional photo studio.", n: "Peace A." },
+  { q: "Customer care is top notch.", n: "Lucky K." },
+];
 
 export const NAV = [
   { href: "#about", label: "About" },

@@ -1,3 +1,4 @@
+import { MapEmbed } from "./MapEmbed";
 import { mapsQuery, site, waLink } from "@/lib/site";
 
 export function Footer() {
@@ -41,10 +42,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto max-w-container px-5 pt-10 md:px-10 md:pb-10 md:pt-0">
-        <iframe title="Map to IQ Photography Oyo, Kamil Building, Tengba"
-          src={`https://www.google.com/maps?q=${mapsQuery}&output=embed`}
-          loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-          className="h-[220px] w-full rounded-photo border-0 grayscale-[.6] md:h-[260px]" />
+        <MapEmbed />
       </div>
       <p className="mx-5 mt-9 border-t border-ink-line pt-4 text-[11px] text-muted-dark md:mx-auto md:mt-0 md:max-w-container md:px-10 md:py-5 md:text-xs">
         © 2026 IQ Photography Oyo. {site.motto}

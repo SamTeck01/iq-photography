@@ -2,6 +2,7 @@ import { Hero } from "@/components/Hero";
 import { Studio } from "@/components/Studio";
 import { Gallery } from "@/components/Gallery";
 import { Sessions } from "@/components/Sessions";
+import { Reviews } from "@/components/Reviews";
 import { Closing } from "@/components/Closing";
 import { Footer } from "@/components/Footer";
 import { WhatsAppBar } from "@/components/WhatsAppBar";
@@ -40,6 +41,7 @@ export default function Home() {
         <Studio />
         <Gallery />
         <Sessions />
+        <Reviews />
         <Closing />
       </main>
       <Footer />

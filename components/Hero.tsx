@@ -11,7 +11,7 @@ const prints = [
   { src: "/photos/purple-glam.jpg", alt: "Birthday glam portrait", tilt: -14, mTilt: -12,
     cls: "left-2 top-[70px] w-[118px] md:left-[8%] md:top-[60px] md:w-[190px]", img: "h-[130px] md:h-[200px]", foot: "h-[22px] md:h-[34px]", side: true },
   { src: "/photos/gele-coral-beads.jpg", alt: "Bride in blue gele and coral beads", tilt: 0, mTilt: 0, caption: "The Bridal Edit",
-    cls: "left-1/2 top-5 -ml-[91px] w-[170px] !pb-0 md:top-10 md:-ml-[143px] md:w-[270px]", img: "h-[200px] md:h-[280px]", side: false },
+    cls: "left-1/2 top-5 -ml-[91px] w-[170px] md:top-10 md:-ml-[143px] md:w-[270px]", img: "h-[200px] md:h-[280px]", side: false },
   { src: "/photos/black-dress-red-flowers.jpg", alt: "Studio glam with red flowers", tilt: 12, mTilt: 11,
     cls: "right-2 top-20 w-[118px] md:right-[8%] md:top-[50px] md:w-[200px]", img: "h-[130px] md:h-[210px]", foot: "h-[22px] md:h-[34px]", side: true },
 ];
@@ -56,13 +56,12 @@ export function Hero() {
         {prints.map((p, i) => {
           const tilt = isDesktop ? p.tilt : p.mTilt;
           return (
-            <motion.div key={p.src} className={`print ${p.cls}`} style={p.side ? { y: sideY } : undefined}>
+            <motion.div key={p.src} className={`absolute ${p.cls}`} style={p.side ? { y: sideY } : undefined}>
               <motion.div
                 initial={reduce ? { opacity: 0, rotate: tilt } : { opacity: 0, y: -60, rotate: 0 }}
                 animate={{ opacity: 1, y: 0, rotate: tilt }}
                 transition={reduce ? { duration: 0.2 } : { duration: 0.9, ease: EASE, delay: i * 0.2 }}
-                className="-m-1.5 bg-white p-1.5 md:-m-2 md:p-2"
-                style={p.caption ? { paddingBottom: 0 } : undefined}
+                className={`bg-white p-1.5 shadow-print-sm will-change-transform md:p-2 md:shadow-print ${p.caption ? "!pb-0" : ""}`}
               >
                 <div className={`relative ${p.img}`}>
                   <Image src={p.src} alt={p.alt} fill priority={i === 1} sizes="(min-width:768px) 270px, 170px" className="object-cover" />
