@@ -14,3 +14,12 @@ One easing everywhere: cubic-bezier(.22,1,.36,1). Slow, like handling prints. No
 | WhatsApp bar | Mobile bar slides up | 0.5s | Past hero |
 
 Reduced motion: everything becomes a 0.2s fade; drift off.
+
+## Added (v1.1)
+| Moment | What happens | Duration | Trigger |
+|---|---|---|---|
+| Camera flash | Soft white flash fades out before the prints drop | 0.7s | Page load |
+| Prints lean | Hero prints shift toward the cursor at different depths | spring | Mouse move (desktop) |
+| Gallery develop | Tapped thumbnail develops into the large frame (clip-path + scale) | 0.9s | Tap / click |
+| Print lift | Closing prints straighten and rise | 0.5s | Hover |
+| SHOOT drift | Footer "SHOOT" slides 80px into place | scroll-linked | Scroll |

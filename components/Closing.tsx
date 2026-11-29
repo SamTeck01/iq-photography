@@ -23,7 +23,8 @@ export function Closing() {
       <motion.div className="relative mx-auto h-[460px] max-w-[900px] md:h-[520px]" initial="stack" whileInView="spread" viewport={{ once: true, amount: 0.4 }}>
         <div className="absolute inset-x-6 inset-y-[70px] rounded-panel bg-panel md:inset-x-[120px] md:inset-y-[60px]" />
         {prints.map((p, i) => (
-          <motion.div key={p.src} className={`print ${p.m} ${p.d}`}
+          <motion.div key={p.src} className={`print ${p.m} ${p.d} hover:z-10`}
+            whileHover={reduce ? undefined : { y: -10, rotate: 0, scale: 1.04, transition: { duration: 0.5, ease: EASE } }}
             variants={reduce ? { stack: { opacity: 0, rotate: p.tilt[k] }, spread: { opacity: 1, rotate: p.tilt[k], transition: { duration: 0.2 } } } : {
               stack: { x: p.from[k * 2], y: p.from[k * 2 + 1], rotate: 0, opacity: 0.001 },
               spread: { x: 0, y: 0, rotate: p.tilt[k], opacity: 1, transition: { duration: 1, ease: EASE, delay: i * 0.08 } },

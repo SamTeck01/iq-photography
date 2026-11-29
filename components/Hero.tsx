@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useIsDesktop } from "./useIsDesktop";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { NAV, waLink } from "@/lib/site";
 import { EASE } from "./motion";
 import { MobileMenu } from "./MobileMenu";
@@ -23,6 +23,18 @@ export function Hero() {
   const bgY = useTransform(scrollY, (v) => (reduce ? 0 : v * 0.15));
   const sideY = useTransform(scrollY, (v) => (reduce ? 0 : v * -0.1));
   const isDesktop = useIsDesktop();
+  // Prints lean toward the cursor, like photos nudged on a table (mouse only)
+  const px = useMotionValue(0), py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 60, damping: 20 }), sy = useSpring(py, { stiffness: 60, damping: 20 });
+  const depth = [14, 8, 18];
+  const leanX = [useTransform(sx, (v) => v * depth[0]), useTransform(sx, (v) => v * depth[1]), useTransform(sx, (v) => v * depth[2])];
+  const leanY = [useTransform(sy, (v) => v * depth[0]), useTransform(sy, (v) => v * depth[1]), useTransform(sy, (v) => v * depth[2])];
+  const onMove = (e: React.PointerEvent) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  };
 
   const textItem = (i: number) =>
     reduce
@@ -30,7 +42,7 @@ export function Hero() {
       : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: EASE, delay: 0.9 + i * 0.12 } };
 
   return (
-    <section id="top" className="relative h-[760px] overflow-hidden bg-hero md:h-[880px]">
+    <section id="top" onPointerMove={onMove} onPointerLeave={() => { px.set(0); py.set(0); }} className="relative h-[760px] overflow-hidden bg-hero md:h-[880px]">
       <motion.div className="absolute -inset-y-24 inset-x-0" style={{ y: bgY }}>
         <Image src="/photos/chandelier-gown.jpg" alt="" fill priority quality={35} sizes="(min-width:768px) 100vw, 60vw"
           className="object-cover [filter:blur(2px)_brightness(.8)]" style={{ objectPosition: "50% 30%" }} />
@@ -57,6 +69,7 @@ export function Hero() {
           const tilt = isDesktop ? p.tilt : p.mTilt;
           return (
             <motion.div key={p.src} className={`absolute ${p.cls}`} style={p.side ? { y: sideY } : undefined}>
+             <motion.div style={{ x: leanX[i], y: leanY[i] }}>
               <motion.div
                 initial={reduce ? { opacity: 0, rotate: tilt } : { opacity: 0, y: -60, rotate: 0 }}
                 animate={{ opacity: 1, y: 0, rotate: tilt }}
@@ -72,6 +85,7 @@ export function Hero() {
                   <div className={p.foot} />
                 )}
               </motion.div>
+             </motion.div>
             </motion.div>
           );
         })}
@@ -92,6 +106,12 @@ export function Hero() {
           </a>
         </motion.div>
       </div>
+
+      {/* Camera flash: one soft pop on load, then the prints drop */}
+      {!reduce && (
+        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-white"
+          initial={{ opacity: 0.9 }} animate={{ opacity: 0 }} transition={{ duration: 0.7, ease: EASE }} />
+      )}
     </section>
   );
 }

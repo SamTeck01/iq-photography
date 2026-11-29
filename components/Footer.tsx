@@ -1,3 +1,4 @@
+import { ShootDrift } from "./ShootDrift";
 import { MapEmbed } from "./MapEmbed";
 import { mapsQuery, site, waLink } from "@/lib/site";
 
@@ -14,7 +15,7 @@ export function Footer() {
               <svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="transition-transform duration-300 ease-print group-hover:translate-x-1 group-hover:text-ink"><path d="M0 7h26M20 1l6 6-6 6" /></svg>
             </a>
           </p>
-          <p className="font-serif text-[68px] leading-[.92] md:text-[84px] md:leading-[.95]">SHOOT</p>
+          <ShootDrift />
         </div>
         <div className="grid w-full grid-cols-2 gap-6 text-[13px] md:w-auto md:grid-cols-[repeat(3,minmax(0,140px))] md:gap-8">
           <div>
