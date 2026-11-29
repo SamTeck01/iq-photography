@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { background: #fff; color: #1F1E1C; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@layer components {
+  .container-x { @apply mx-auto max-w-container px-5 md:px-10; }
+  .print { @apply absolute bg-white p-1.5 shadow-print-sm md:p-2 md:shadow-print; }
+  /* Button fill: lighter fill sweeps left → right, label stays put */
+  .btn-fill { @apply relative isolate overflow-hidden; }
+  .btn-fill::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: #3A3936; transform: scaleX(0); transform-origin: left;
+    transition: transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .btn-fill:hover::before, .btn-fill:focus-visible::before { transform: scaleX(1); }
+  .btn-glass { @apply border border-white/30 bg-white/[.18] text-white backdrop-blur-[10px]; }
+}
+:focus-visible { outline: 2px solid #1F1E1C; outline-offset: 3px; border-radius: 6px; }
+.on-dark :focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-fill::before { transition: opacity .2s; transform: scaleX(1); opacity: 0; }
+  .btn-fill:hover::before { opacity: 1; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

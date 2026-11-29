@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IQ Photography Oyo — Mobile home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#1F1E1C}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.pol{position:absolute;background:#fff;padding:6px;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.srf{font-family:'Instrument Serif',serif;font-weight:400}
+</style>
+</helmet>
+<div style="width:390px;font-family:Inter,system-ui,sans-serif;color:#1F1E1C;background:#fff;position:relative">
+
+<section style="position:relative;height:760px;overflow:hidden;background:#3a2420">
+<img src="/photos/chandelier-gown.jpg" alt="" style="position:absolute;inset:0;object-position:50% 30%;filter:blur(2px) brightness(.8)">
+<div style="position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 76%)"></div>
+<header style="position:relative;padding:18px 20px;display:flex;align-items:center;justify-content:space-between">
+<a href="#" style="text-decoration:none;width:34px;height:34px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center" aria-label="IQ Photography home"><span class="srf" style="font-size:19px;line-height:1">iQ</span></a>
+<button aria-label="Open menu" style="width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+</button>
+</header>
+<div style="position:relative;height:330px">
+<div class="pol" style="left:8px;top:70px;width:118px;transform:rotate(-12deg)"><div style="height:130px"><img src="/photos/purple-glam.jpg" alt="Birthday glam portrait"></div><div style="height:22px"></div></div>
+<div class="pol" style="left:50%;top:20px;width:170px;margin-left:-91px;padding:6px 6px 0"><div style="height:200px"><img src="/photos/gele-coral-beads.jpg" alt="Bride in blue gele and coral beads"></div><p class="srf" style="margin:0;text-align:center;font-size:19px;padding:8px 0 10px">The Bridal Edit</p></div>
+<div class="pol" style="right:8px;top:80px;width:118px;transform:rotate(11deg)"><div style="height:130px"><img src="/photos/black-dress-red-flowers.jpg" alt="Studio glam with red flowers"></div><div style="height:22px"></div></div>
+</div>
+<div style="position:relative;text-align:center;padding:8px 24px 0">
+<h1 class="srf" style="margin:0;font-size:50px;line-height:1">Portraits Worth<br><i>Framing Forever</i></h1>
+<p style="margin:16px auto 0;font-size:13.5px;line-height:1.55;font-weight:500">Oyo's Studio For Glamorous Portraits, Birthdays And Bridal Looks. Hand-Retouched Photos In 48 Hours.</p>
+<a href="https://wa.me/2347054887791" style="display:inline-block;margin-top:22px;background:#1F1E1C;color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:14px 26px;border-radius:999px">Reserve Your Session</a>
+</div>
+</section>
+
+<section style="background:#F4F4F3;padding:56px 20px">
+<h2 class="srf" style="margin:0 0 20px;font-size:34px">The Studio</h2>
+<div style="height:380px;border-radius:14px;overflow:hidden"><img src="/photos/white-arch-gown.jpg" alt="Woman in white gown under the studio arch"></div>
+<div style="display:flex;gap:14px;align-items:flex-end;margin-top:16px">
+<div style="width:120px;height:140px;flex-shrink:0;border-radius:12px;overflow:hidden"><img src="/photos/hijab-portrait.jpg" alt="Portrait in brown hijab"></div>
+<p style="margin:0;font-size:14px;line-height:1.45;font-weight:500">Every Session Is Lit, Styled And Retouched By Hand, So Each Frame Feels Like A Magazine Cover.</p>
+</div>
+</section>
+
+<section style="padding:64px 20px">
+<h2 class="srf" style="margin:0 0 10px;font-size:38px;line-height:1.05">Every Look Deserves<br>A <i>Masterpiece</i></h2>
+<p style="margin:0 0 22px;font-size:13px;font-weight:500;color:#55534f">A Glimpse Of Recent Sessions From Our Oyo Studio.</p>
+<div style="height:420px;border-radius:14px;overflow:hidden"><img src="/photos/floral-moon-set.jpg" alt="Floral gown on the moon set"></div>
+<div style="display:flex;gap:8px;margin-top:8px;overflow-x:auto">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="5">
+<div style="width:86px;height:104px;flex-shrink:0;border-radius:10px;overflow:hidden"><img src="{{t.src}}" alt="{{t.alt}}"></div>
+</sc-for>
+</div>
+</section>
+
+<section style="background:#F4F4F3;padding:64px 20px">
+<span style="display:inline-block;background:#fff;border-radius:6px;padding:6px 10px;font-size:12px;margin-bottom:16px">Studio &amp; Events</span>
+<h2 class="srf" style="margin:0 0 22px;font-size:38px;line-height:1.05">Signature Sessions,<br><i>Crafted For You</i></h2>
+<div style="height:220px;border-radius:14px;overflow:hidden;margin-bottom:12px"><img src="/photos/black-dress-frame.jpg" alt="Black dress on the white frame set" style="object-position:50% 25%"></div>
+<sc-for list="{{services}}" as="s" hint-placeholder-count="6">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid #9a9893;padding:14px 0">
+<span class="srf" style="font-size:23px">{{s}}</span>
+<span style="font-size:12px;font-weight:500;white-space:nowrap">From [PRICE]</span>
+</div>
+</sc-for>
+</section>
+
+<section style="padding:72px 20px">
+<div style="position:relative;height:460px">
+<div style="position:absolute;inset:70px 24px;background:#EDEFF3;border-radius:16px"></div>
+<div class="pol" style="left:0;top:0;width:120px;transform:rotate(-14deg)"><div style="height:120px"><img src="/photos/agbada-white-set.jpg" alt="Man in agbada on the white set"></div></div>
+<div class="pol" style="right:4px;top:10px;width:104px;transform:rotate(8deg)"><div style="height:124px"><img src="/photos/sunglasses-glam.jpg" alt="Glam portrait with sunglasses"></div></div>
+<div class="pol" style="left:14px;bottom:0;width:104px;transform:rotate(6deg)"><div style="height:120px"><img src="/photos/plum-dress-brown-set.jpg" alt="Plum dress on the brown set"></div></div>
+<div class="pol" style="right:0;bottom:10px;width:124px;transform:rotate(-10deg)"><div style="height:124px"><img src="/photos/chandelier-gown.jpg" alt="Gown by the chandelier set"></div></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+<h2 class="srf" style="margin:0;font-size:34px;line-height:1.08">Your Moment,<br>Beautifully<br><i>Framed</i></h2>
+<a href="https://wa.me/2347054887791" style="margin-top:18px;background:#1F1E1C;color:#fff;text-decoration:none;font-size:13px;font-weight:500;padding:13px 22px;border-radius:999px">Reserve on WhatsApp</a>
+</div>
+</div>
+</section>
+
+<footer style="background:#1F1E1C;color:#fff;padding:56px 20px 110px">
+<p style="margin:0 0 14px;font-size:12px;color:#a8a6a1">The Portrait Studio Oyo Trusts</p>
+<p class="srf" style="margin:0;font-size:68px;line-height:.92">LET'S<br>SHOOT</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px;font-size:13px">
+<div><p style="margin:0 0 10px;color:#a8a6a1">Visit</p><p style="margin:0;line-height:1.7">3rd Floor, Kamil Building<br>Tengba, Oyo<br>8am – 6pm Daily</p></div>
+<div><p style="margin:0 0 10px;color:#a8a6a1">Contact</p><p style="margin:0;line-height:1.7"><a href="tel:+2347054887791" style="color:#fff">0705 488 7791</a><br><a href="https://instagram.com/iqphotosoyotown" style="color:#fff">Instagram</a></p></div>
+</div>
+<p style="margin:36px 0 0;padding-top:16px;border-top:1px solid #3a3936;font-size:11px;color:#a8a6a1">© 2026 IQ Photography Oyo. God 1st, Then God.</p>
+</footer>
+
+<a href="https://wa.me/2347054887791" style="position:absolute;left:16px;right:16px;bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1F1E1C;text-decoration:none;font-size:14px;font-weight:600;padding:15px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F1E1C" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+Reserve on WhatsApp</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      thumbs:[
+        {src:'/photos/gele-coral-beads.jpg',alt:'Gele and coral beads'},
+        {src:'/photos/purple-glam.jpg',alt:'Purple glam'},
+        {src:'/photos/black-dress-red-flowers.jpg',alt:'Black dress, red flowers'},
+        {src:'/photos/plum-dress-brown-set.jpg',alt:'Plum dress'},
+        {src:'/photos/sunglasses-glam.jpg',alt:'Sunglasses glam'}
+      ],
+      services:['Glam Beauty Portraits','Birthday Editorials','Traditional & Bridal','Pre-Wedding Stories','Family & Anniversary','Passport & ID Photos']
+    };
+  }
+}
+</script>
+</body>
+</html>
